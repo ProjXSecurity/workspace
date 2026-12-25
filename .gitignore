@@ -1,0 +1,16 @@
+# Repozytoria-dzieci maja wlasny git
+/backend/
+/web/
+/android-agent/
+/windows-agent/
+/contracts/
+/infra/
+# Cudze materialy, tylko do wgladu lokalnie
+/references/beniamin/
+.env
+.env.*
+!.env.example
+*.pem
+*.jks
+*.pfx
+CLAUDE.local.md
