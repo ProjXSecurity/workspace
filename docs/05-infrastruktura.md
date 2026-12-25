@@ -9,10 +9,13 @@
 
 Danych dzieci nie trzymamy na domowym serwerze: jedno łącze, jeden prąd, brak umowy powierzenia.
 
-## Produkcja na betę
+## Pilotaż
+Jeden serwer, około 9 € netto miesięcznie: Caddy, backend, web i PostgreSQL ([ADR 0006](adr/0006-start-na-jednym-serwerze.md)). Kopie leżą w innej lokalizacji.
+
+## Produkcja dla płacących klientów
 | Serwer | Przykład | Rola | Cena netto/mies. |
 |---|---|---|---|
-| app-1 | Hetzner CX43 (8 vCPU, 16 GB) | Caddy, backend, web, Redis | 15,99 € |
+| app-1 | Hetzner CX43 (8 vCPU, 16 GB) | Caddy, backend, web, później Redis | 15,99 € |
 | db-1 | Hetzner CX33 (4 vCPU, 8 GB) | PostgreSQL, tylko sieć prywatna | 8,49 € |
 | mon-1 | Hetzner CX23 (2 vCPU, 4 GB) | logi, metryki, alarmy | 5,49 € |
 
@@ -48,4 +51,4 @@ Adres `agent.` jest wbudowany w zainstalowane programy. Ustal go przed betą, bo
 PostgreSQL z ciągłą archiwizacją (pgBackRest) do innej lokalizacji, zaszyfrowane. Próba odtworzenia co miesiąc. Kopie też mają termin usunięcia.
 
 ## Wdrożenia
-GitHub Actions: testy → obraz → staging automatycznie → produkcja po ręcznym zatwierdzeniu. Agenty aktualizują się falami: 1%, 10%, 100%, z możliwością zatrzymania.
+GitHub Actions: testy → obraz → staging automatycznie → produkcja uruchamiana ręcznie przez człowieka. Darmowy plan GitHuba [nie daje ochrony gałęzi](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) w prywatnych repo, więc zakaz wypychania do `main` opiera się na umowie w zespole. Agenty aktualizują się falami: 1%, 10%, 100%, z możliwością zatrzymania.
