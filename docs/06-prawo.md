@@ -9,6 +9,9 @@ To pytania i robocze założenia, a nie porada prawna. Odpowiedzi zapisujcie tut
 - [ ] Umowy powierzenia z hostingiem, pocztą, płatnościami, dostawcą modelu AI
 - [ ] Procedura naruszenia danych (72 godziny)
 - [ ] Forma prawna: spółka z o.o. czy JDG, umowa wspólników, prawa do kodu
+- [ ] Czy JDG przejdzie weryfikację podpisu programów Microsoft, który w UE jest [tylko dla organizacji](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart)
+- [ ] Okresy przechowywania danych z tabeli w [PLAN-TECHNICZNY.md](PLAN-TECHNICZNY.md#3-model-danych)
+- [ ] Licencje list filtra ([ADR 0007](adr/0007-listy-filtra.md)), zwłaszcza GPL-3.0
 - [ ] Zgody pracodawców wspólników na dodatkową działalność, jeśli są wymagane
 
 ## Pytania: rodzina
@@ -24,6 +27,7 @@ To pytania i robocze założenia, a nie porada prawna. Odpowiedzi zapisujcie tut
 3. Czy podgląd ekranu na lekcji mieści się w zadaniach szkoły? Jak informować uczniów i rodziców?
 4. Komputery nauczycieli a przepisy o monitoringu w Kodeksie pracy.
 5. Zakupy szkół poniżej progu ustawowego i wymagania dostępności cyfrowej panelu.
+6. Czy przed założeniem firmy można testować w szkole, w pustej pracowni i bez danych uczniów?
 
 ## Pytania: moduł dobrostanu (po premierze)
 1. Czy wnioskowanie o zdrowiu psychicznym to szczególna kategoria danych z art. 9 RODO?

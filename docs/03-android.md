@@ -10,10 +10,12 @@ Kotlin, nie Flutter. Ten sam kod w dwóch wariantach budowania.
 ## Dlaczego dwa warianty
 - Google Play ogranicza SMS i rejestr połączeń w zasadzie do domyślnych aplikacji SMS, telefonu i asystenta. Kontroli rodzicielskiej nie znaleźliśmy na liście wyjątków. Nie wolno też pozyskiwać tych danych okrężną drogą, na przykład przez ułatwienia dostępu.
   https://support.google.com/googleplay/android-developer/answer/10208820
-- Dostęp do kontaktów ma osobną politykę. Google podaje w niej jako przykład aplikację kontroli rodzicielskiej pokazującą historię połączeń, ale wymagana jest deklaracja.
+- Dostęp do kontaktów ma osobną politykę. Google podaje w niej jako przykład aplikację kontroli rodzicielskiej pokazującą historię połączeń, ale wymagana jest deklaracja, obowiązkowa od 27 stycznia 2027.
   https://support.google.com/googleplay/android-developer/answer/16935362
 - Wersja spoza sklepu też wymaga zweryfikowanego dewelopera. Weryfikacja wchodzi na świecie w 2027.
   https://support.google.com/android-developer-console/answer/16561738
+- Aplikacja w Google Play nie może kierować do wersji ze strony, która łamie zasady sklepu.
+  https://support.google.com/googleplay/android-developer/answer/9888380
 - Play Protect sprawdza także aplikacje spoza sklepu, więc widoczność i powiadomienie obowiązują w obu wariantach.
 
 ## Mechanizmy
@@ -28,6 +30,11 @@ Kotlin, nie Flutter. Ten sam kod w dwóch wariantach budowania.
 | YouTube | odczyt tytułu i kanału z ekranu | kruche, psuje się po aktualizacjach |
 | Zgoda na nowe aplikacje | wykrycie instalacji, blokada do decyzji | nie zatrzymuje samej instalacji |
 | Połączenia, SMS | CallLog, SMS | tylko `direct` |
+
+## Ograniczenia, których nie obchodzimy
+- Android 17 z włączoną Ochroną zaawansowaną [odbiera ułatwienia dostępu](https://www.androidauthority.com/android-17-beta-2-advanced-protection-mode-accessibility-apps-3648860) aplikacjom monitorującym. Blokada wtedy nie działa, a rodzic dostaje informację.
+- W wersji spoza sklepu rodzic musi ręcznie [odblokować ustawienia z ograniczeniami](https://support.google.com/android/answer/12623953). Instrukcja musi to pokazać krok po kroku.
+- Okna z FLAG_SECURE zostają puste na zrzutach.
 
 ## Wymagania Google do spełnienia
 - `isMonitoringTool` z wartością `child_monitoring` w manifeście każdej wersji

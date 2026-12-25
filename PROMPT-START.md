@@ -1,5 +1,7 @@
 # Prompt startowy (tryb plan)
 
+> Ten prompt został już wykonany. Wynik jest w [docs/PLAN.md](docs/PLAN.md) i [docs/PLAN-TECHNICZNY.md](docs/PLAN-TECHNICZNY.md). Prompty na kolejne etapy są niżej.
+
 Jesteś głównym architektem produktu opisanego w @CLAUDE.md. Przeczytaj wszystkie pliki w `docs/` oraz obejrzyj obrazy w `references/beniamin/`. Obrazy pokazują zakres funkcji, którego oczekujemy w becie. Nie kopiuj ich wyglądu.
 
 **Kontekst.** Zespół to 4 osoby: backendowiec (Java/Spring, prowadzi projekt), frontendowiec, prawnik, marketingowiec. Nikt nie jest specjalistą od Androida ani Windowsa. Beta ma mieć wszystkie funkcje ze zrzutów oraz podstawową edycję Szkoła. Moduł dobrostanu powstaje dopiero po premierze.
@@ -26,10 +28,10 @@ Gdy dokumentacja się myli, powiedz to wprost i zaproponuj zmianę. Po akceptacj
 
 # Prompty na kolejne etapy
 
-**A. Prototyp Androida (najpierw to)**
+**A. Prototyp Androida (przed etapem 3)**
 > Tryb plan. W `android-agent` zbuduj minimalny prototyp bez backendu: wykrywanie aplikacji na pierwszym planie, blokada po limicie, lokalny filtr DNS, powrót po restarcie telefonu. Przygotuj scenariusz testu na 7 dni dla Samsunga, Xiaomi i Pixela oraz tabelę wyników.
 
-**B. Prototyp pracowni szkolnej**
+**B. Prototyp pracowni szkolnej (najpierw to)**
 > Tryb plan. W `windows-agent` zbuduj prototyp: usługa Windows, blokada ekranu na polecenie, zrzut ekranu, blokada programu i domeny. Sterowanie 5 maszynami wirtualnymi przez testowy serwer. Zmierz opóźnienie poleceń i wykorzystanie sieci.
 
 **C. Szkielet backendu**

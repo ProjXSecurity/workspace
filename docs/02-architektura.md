@@ -2,13 +2,15 @@
 
 ```
  Panel (Next.js) ──► API (Spring Boot) ──► PostgreSQL
-                       │   │   └────────► Object storage (zaszyfrowane zrzuty)
-                       │   └────────────► Redis (obecność, kolejka poleceń)
+                       │   │   └────────► Object storage (zrzuty, od etapu 4)
+                       │   └────────────► Redis (dopiero przy drugiej instancji)
         ┌──────────────┴───────────────┐
    HTTPS + FCM                    HTTPS + WebSocket
         ▼                              ▼
   Agent Android                  Agent Windows
 ```
+
+Na start wystarcza jeden serwer z PostgreSQL ([ADR 0006](adr/0006-start-na-jednym-serwerze.md)). Pakiety, pełny model danych i protokół są w [PLAN-TECHNICZNY.md](PLAN-TECHNICZNY.md).
 
 ## Repozytoria w organizacji ProjXSecurity
 | Repo | Zawartość |
@@ -34,16 +36,21 @@ Organization (FAMILY | SCHOOL)
  ├─ Membership (user, role, scope)
  ├─ Group      (rodzina: profil dziecka; szkoła: pracownia lub klasa)
  │   └─ Device (ANDROID | WINDOWS)
+ │       └─ DeviceAssignment (konto systemowe → grupa)
+ ├─ LessonSession (pracownia, nauczyciel, początek, koniec)
  ├─ PolicyAssignment (organizacja | grupa | urządzenie)
  ├─ Command
  └─ AuditEvent
 ```
 - `organization_id` w każdej tabeli z danymi klienta, dodatkowo Row Level Security w PostgreSQL.
-- Kolejność polityk: organizacja → grupa → urządzenie → tymczasowe nadpisanie (bonus, sprawdzian). Wygrywa bardziej szczegółowa.
+- Kolejność polityk: organizacja → grupa → urządzenie → tymczasowe nadpisanie (blokada, sprawdzian, zajęcia, bonus). Zakazy się sumują, a wyjątek działa tylko tam, gdzie organizacja nie zablokowała pola ([ADR 0003](adr/0003-polityka-dziedziczenie-i-podpis.md)).
+- Domowy komputer bywa wspólny dla rodzeństwa, więc konto Windows przypisuje się do profilu dziecka.
 - Funkcje zależą od edycji. Serwer odrzuca dane, których edycja nie zbiera.
 - Tabele użycia i lokalizacji partycjonowane po czasie, usuwanie przez kasowanie partycji.
 
-## Polityka (szkic)
+## Polityka (szkic dla Rodziny)
+To przykład zakresu, a nie gotowy schemat. Nazwy pól ustali `contracts`, a przykład dla Szkoły i zasady wersji są w [PLAN-TECHNICZNY.md](PLAN-TECHNICZNY.md#4-polityka).
+
 ```json
 {
   "version": 42,

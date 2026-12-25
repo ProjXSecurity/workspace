@@ -14,6 +14,10 @@ Ten folder jest repozytorium `workspace` w organizacji. W środku leżą sklonow
 |---|---|
 | `CLAUDE.md` | stałe zasady, Claude Code czyta je sam |
 | `PROMPT-START.md` | prompt do trybu plan i prompty na kolejne etapy |
+| `docs/PLAN.md` | plan dla całego zespołu: funkcje, pomysły, etapy, pytania |
+| `docs/PLAN-TECHNICZNY.md` | jak to budujemy, pierwsze 15 zadań |
+| `docs/adr/` | decyzje architektoniczne |
+| `docs/rozmowa-z-informatykiem.md` | scenariusz rozmowy ze szkołą |
 | `docs/01-produkt.md` | funkcje: rodzina i szkoła |
 | `docs/02-architektura.md` | repo, moduły, model danych, polityki |
 | `docs/03-android.md` | agent Android i ograniczenia Google |
@@ -21,5 +25,5 @@ Ten folder jest repozytorium `workspace` w organizacji. W środku leżą sklonow
 | `docs/05-infrastruktura.md` | VPS, domeny, kopie, koszty |
 | `docs/06-prawo.md` | lista zadań i pytań dla prawnika |
 | `docs/07-dobrostan.md` | sygnały z TikToka i alerty, etap po premierze |
-| `docs/08-plan.md` | etapy, podział zespołu, kryteria |
+| `docs/08-plan.md` | ocena terminu i bramki decyzyjne |
 | `references/beniamin/` | zrzuty konkurencji, ignorowane przez git |
